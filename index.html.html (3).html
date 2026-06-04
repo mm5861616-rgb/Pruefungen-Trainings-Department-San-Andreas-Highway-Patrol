@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Andreas Highway Patrol Prüfung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: #2d3e50;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 3px solid #34495e;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Farbliche Gestaltung für die Prüfungstypen */
+        .ga { background-color: #e74c3c; color: white; }
+        .es { background-color: #e67e22; color: white; }
+        .fula { background-color: #f39c12; color: white; }
+        .ltvi { background-color: #27ae60; color: white; }
+        .ok_fa { background-color: #3498db; color: white; }
+        .tsp { background-color: #9b59b6; color: white; }
+        .sgtp { background-color: #1abc9c; color: white; }
+        .ftk { background-color: #d35400; color: white; }
+        .jp { background-color: #c0392b; color: white; }
+        .el_vhf { background-color: #2980b9; color: white; }
+
+        .category-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+            min-width: 60px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 0.95em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        .checkbox-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #27ae60;
+        }
+
+        .checkbox-status {
+            font-weight: 600;
+            font-size: 1.2em;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .checkbox-status.checked {
+            color: #27ae60;
+        }
+
+        .checkbox-status.unchecked {
+            color: #e74c3c;
+        }
+
+        .button-group {
+            padding: 20px;
+            text-align: center;
+            gap: 10px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-add:hover {
+            background-color: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            color: white;
+            padding: 6px 12px;
+            font-size: 0.9em;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-export {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-export:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .passed {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .failed {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        .info-icon {
+            cursor: help;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            table {
+                font-size: 0.85em;
+            }
+
+            th, td {
+                padding: 8px 5px;
+            }
+        }
+
+        .footer {
+            background: #2d3e50;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9em;
+            border-top: 1px solid #34495e;
+        }
+
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚔 San Andreas Highway Patrol Prüfung</h1>
+            <p>Interaktive Prüfungsverwaltung</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="pruefungTable">
+                <thead>
+                    <tr>
+                        <th>Nummer</th>
+                        <th>Name</th>
+                        <th>Datum</th>
+                        <th>Prüfungstyp</th>
+                        <th>Ergebnis</th>
+                        <th>Ausbilder</th>
+                        <th>HR Info ✓/✗</th>
+                        <th>HR Eingetragen ✓/✗</th>
+                        <th>Aktion</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-add" onclick="addRow()">➕ Neue Reihe hinzufügen</button>
+            <button class="btn-export" onclick="exportToCSV()">📥 Als CSV exportieren</button>
+            <button class="btn-export" onclick="printTable()">🖨️ Drucken</button>
+        </div>
+
+        <div class="footer">
+            © 2026 Tom Vanguard | 291506 DE01 - Alle Rechte vorbehalten
+        </div>
+    </div>
+
+    <script>
+        const pruefungsTypen = {
+            'GA': { name: 'GA', class: 'ga' },
+            'ES': { name: 'ES', class: 'es' },
+            'FULA': { name: 'FULA', class: 'fula' },
+            'LTVI': { name: 'LTVI', class: 'ltvi' },
+            'OK/FA': { name: 'OK/FA', class: 'ok_fa' },
+            'TSP': { name: 'TSP', class: 'tsp' },
+            'SGtP': { name: 'SGtP', class: 'sgtp' },
+            'FTK': { name: 'FTK', class: 'ftk' },
+            'JP': { name: 'JP', class: 'jp' },
+            'EL/VHF': { name: 'EL/VHF', class: 'el_vhf' }
+        };
+
+        let rowCount = 0;
+
+        function addRow(data = null) {
+            rowCount++;
+            const tableBody = document.getElementById('tableBody');
+            const row = document.createElement('tr');
+
+            const rowNumber = data ? data.nummer : rowCount;
+            const name = data ? data.name : '';
+            const datum = data ? data.datum : new Date().toISOString().split('T')[0];
+            const pruefungstyp = data ? data.pruefungstyp : 'GA';
+            const ergebnis = data ? data.ergebnis : 'bestanden';
+            const ausbilder = data ? data.ausbilder : '';
+            const hrInfo = data ? data.hrInfo : false;
+            const hrEingetragen = data ? data.hrEingetragen : false;
+
+            row.innerHTML = `
+                <td><strong>${rowNumber}</strong></td>
+                <td><input type="text" value="${name}" placeholder="Name eingeben" class="input-name"></td>
+                <td><input type="date" value="${datum}" class="input-datum"></td>
+                <td>
+                    <select class="input-pruefungstyp">
+                        ${Object.keys(pruefungsTypen).map(typ => `
+                            <option value="${typ}" ${typ === pruefungstyp ? 'selected' : ''}>${typ}</option>
+                        `).join('')}
+                    </select>
+                </td>
+                <td>
+                    <select class="input-ergebnis">
+                        <option value="bestanden" ${ergebnis === 'bestanden' ? 'selected' : ''}>✓ Bestanden</option>
+                        <option value="nicht_bestanden" ${ergebnis === 'nicht_bestanden' ? 'selected' : ''}>✗ Nicht bestanden</option>
+                    </select>
+                </td>
+                <td><input type="text" value="${ausbilder}" placeholder="Ausbilder eingeben" class="input-ausbilder"></td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox" class="input-hrinfo" ${hrInfo ? 'checked' : ''}>
+                        <span class="checkbox-status ${hrInfo ? 'checked' : 'unchecked'}">
+                            ${hrInfo ? '✓' : '✗'}
+                        </span>
+                    </div>
+                </td>
+                <td>
+                    <div class="checkbox-cell">
+                        <input type="checkbox" class="input-hreingetragen" ${hrEingetragen ? 'checked' : ''}>
+                        <span class="checkbox-status ${hrEingetragen ? 'checked' : 'unchecked'}">
+                            ${hrEingetragen ? '✓' : '✗'}
+                        </span>
+                    </div>
+                </td>
+                <td><button class="btn-delete" onclick="deleteRow(this)">Löschen</button></td>
+            `;
+
+            // Farbliche Gestaltung aktualisieren
+            updateRowColor(row, pruefungstyp);
+
+            // Event Listener für Prüfungstyp-Änderung
+            row.querySelector('.input-pruefungstyp').addEventListener('change', function() {
+                updateRowColor(row, this.value);
+            });
+
+            // Event Listener für Checkbox-Änderungen (HR Info und HR Eingetragen)
+            const hrInfoCheckbox = row.querySelector('.input-hrinfo');
+            const hrEingetragenCheckbox = row.querySelector('.input-hreingetragen');
+
+            hrInfoCheckbox.addEventListener('change', function() {
+                const status = row.querySelector('.input-hrinfo').closest('div').querySelector('.checkbox-status');
+                if (this.checked) {
+                    status.textContent = '✓';
+                    status.classList.remove('unchecked');
+                    status.classList.add('checked');
+                } else {
+                    status.textContent = '✗';
+                    status.classList.remove('checked');
+                    status.classList.add('unchecked');
+                }
+                saveData();
+            });
+
+            hrEingetragenCheckbox.addEventListener('change', function() {
+                const status = row.querySelector('.input-hreingetragen').closest('div').querySelector('.checkbox-status');
+                if (this.checked) {
+                    status.textContent = '✓';
+                    status.classList.remove('unchecked');
+                    status.classList.add('checked');
+                } else {
+                    status.textContent = '✗';
+                    status.classList.remove('checked');
+                    status.classList.add('unchecked');
+                }
+                saveData();
+            });
+
+            tableBody.appendChild(row);
+            saveData();
+        }
+
+        function updateRowColor(row, pruefungstyp) {
+            const select = row.querySelector('.input-pruefungstyp');
+            const typ = pruefungsTypen[pruefungstyp];
+            
+            // Entferne alle bestehenden Farbklassen
+            Object.values(pruefungsTypen).forEach(t => {
+                select.classList.remove(t.class);
+            });
+            
+            // Füge die neue Farbklasse hinzu
+            if (typ) {
+                select.classList.add(typ.class);
+            }
+        }
+
+        function deleteRow(button) {
+            if (confirm('Möchten Sie diese Reihe wirklich löschen?')) {
+                button.parentElement.parentElement.remove();
+                saveData();
+            }
+        }
+
+        function saveData() {
+            const rows = document.querySelectorAll('#tableBody tr');
+            const data = [];
+
+            rows.forEach((row, index) => {
+                data.push({
+                    nummer: index + 1,
+                    name: row.querySelector('.input-name').value,
+                    datum: row.querySelector('.input-datum').value,
+                    pruefungstyp: row.querySelector('.input-pruefungstyp').value,
+                    ergebnis: row.querySelector('.input-ergebnis').value,
+                    ausbilder: row.querySelector('.input-ausbilder') ? row.querySelector('.input-ausbilder').value : '',
+                    hrInfo: row.querySelector('.input-hrinfo').checked,
+                    hrEingetragen: row.querySelector('.input-hreingetragen').checked
+                });
+            });
+
+            localStorage.setItem('pruefungData', JSON.stringify(data));
+        }
+
+        function loadData() {
+            const savedData = localStorage.getItem('pruefungData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                data.forEach(row => addRow(row));
+            } else {
+                // Beispieldaten hinzufügen
+                addRow({
+                    nummer: 1,
+                    name: 'Max Mustermann',
+                    datum: new Date().toISOString().split('T')[0],
+                    pruefungstyp: 'GA',
+                    ergebnis: 'bestanden',
+                    ausbilder: 'Ausbilder XY',
+                    hrInfo: false,
+                    hrEingetragen: false
+                });
+            }
+        }
+
+        function exportToCSV() {
+            const rows = document.querySelectorAll('#tableBody tr');
+            let csv = 'Nummer,Name,Datum,Prüfungstyp,Ergebnis,Ausbilder,HR Info,HR Eingetragen\n';
+
+            rows.forEach((row, index) => {
+                const name = row.querySelector('.input-name').value;
+                const datum = row.querySelector('.input-datum').value;
+                const pruefungstyp = row.querySelector('.input-pruefungstyp').value;
+                const ergebnis = row.querySelector('.input-ergebnis').value === 'bestanden' ? 'Bestanden' : 'Nicht bestanden';
+                const ausbilder = row.querySelector('.input-ausbilder') ? row.querySelector('.input-ausbilder').value : '';
+                const hrInfo = row.querySelector('.input-hrinfo').checked ? '✓' : '✗';
+                const hrEingetragen = row.querySelector('.input-hreingetragen').checked ? '✓' : '✗';
+                
+                const values = [
+                    index + 1,
+                    name,
+                    datum,
+                    pruefungstyp,
+                    ergebnis,
+                    ausbilder,
+                    hrInfo,
+                    hrEingetragen
+                ];
+                csv += values.map(v => `"${v}"`).join(',') + '\n';
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+
+            link.setAttribute('href', url);
+            link.setAttribute('download', `SAHP_Prüfung_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function printTable() {
+            window.print();
+        }
+
+        // Event Listener zum Speichern bei Änderungen
+        document.addEventListener('change', saveData);
+        document.addEventListener('input', saveData);
+
+        // Daten beim Laden der Seite laden
+        window.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>
